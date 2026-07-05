@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridge — on-device ML translation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="wordmark"><span class="dot"></span>Bridge</div>
+    <div class="badge">on-device · neural MT</div>
+  </nav>
+
+  <div class="hero">
+    <div class="eyebrow">Machine learning · runs in your browser</div>
+    <h1>A translation model that never leaves your tab.</h1>
+    <p class="sub">Bridge downloads a real neural machine translation model (Meta's NLLB-200) once, then translates entirely on your device — no server, no API key, works offline afterward.</p>
+  </div>
+
+  <div class="model-status" id="modelStatus">
+    <div class="model-status-row">
+      <span id="modelStatusText">Model not loaded yet</span>
+      <span id="modelStatusPct"></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="console" id="console">
+    <div class="pulse-line"></div>
+    <span class="glyph" style="left:calc(50% - 1px)">你好</span>
+    <span class="glyph" style="left:calc(50% - 1px)">مرحبا</span>
+    <span class="glyph" style="left:calc(50% - 1px)">こんにちは</span>
+    <span class="glyph" style="left:calc(50% - 1px)">Bonjour</span>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="lang-tag">
+          <select id="sourceLang" aria-label="Source language"></select>
+        </div>
+      </div>
+      <textarea id="inputText" placeholder="Load the model, then start typing..." aria-label="Text to translate" disabled></textarea>
+      <div class="panel-foot">
+        <span id="detectedLabel">&nbsp;</span>
+        <button class="icon-btn" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <div class="bridge-col">
+      <button class="swap-btn" id="swapBtn" aria-label="Swap languages" title="Swap languages">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="lang-tag">
+          <select id="targetLang" aria-label="Target language"></select>
+        </div>
+      </div>
+      <div class="output-text empty" id="outputText">Translation appears here.</div>
+      <div class="panel-foot">
+        <span class="status-text" id="statusLabel">&nbsp;</span>
+        <button class="icon-btn" id="copyBtn">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="load-btn" id="loadBtn">Load translation model (~600&nbsp;MB, once)</button>
+
+  <div class="features">
+    <div class="feature">
+      <h3>Real neural MT, not an API call</h3>
+      <p>Bridge runs NLLB-200, a transformer model covering 200 languages, using ONNX Runtime Web directly in this tab.</p>
+    </div>
+    <div class="feature">
+      <h3>Downloads once, works offline</h3>
+      <p>The model is cached by your browser after the first load. Come back later and translation starts instantly, no network needed.</p>
+    </div>
+    <div class="feature">
+      <h3>Nothing you type leaves this page</h3>
+      <p>Inference happens on your CPU or GPU, locally. No text is sent anywhere for translation.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>Bridge</span>
+    <span>on-device neural machine translation</span>
+  </footer>
+
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
